@@ -24,7 +24,8 @@ import {
   Send,
   BookOpen,
   GitCompare,
-  Link2
+  Link2,
+  Gift
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -64,6 +65,7 @@ const navSections = [
       { id: "gallery", label: "Galleria Immagini", icon: Images },
       { id: "emails", label: "Email & Notifiche", icon: Send },
       { id: "tally_checkin", label: "Iscrizioni & Check-in", icon: ClipboardCheck },
+      { id: "secret_santa", label: "Secret Santa", icon: Gift },
       { id: "integrations", label: "Marketing & Privacy", icon: Sliders }
     ]
   },

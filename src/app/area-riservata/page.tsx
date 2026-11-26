@@ -1,7 +1,10 @@
 import { Metadata } from "next";
 import { getContent } from "@/lib/data";
 import { DEFAULT_MEMBERS, SpecialDate } from "@/types/absence";
+import { getActiveSecretSantaSummary } from "@/lib/secretSantaStorage";
 import AreaRiservataHomeClient from "@/components/area-riservata/AreaRiservataHomeClient";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Area Riservata — Gli Attomatti",
@@ -13,7 +16,10 @@ export const metadata: Metadata = {
 };
 
 export default async function AreaRiservataPage() {
-  const content = await getContent();
+  const [content, activeSecretSanta] = await Promise.all([
+    getContent(),
+    getActiveSecretSantaSummary()
+  ]);
   const configuredMembers: string[] =
     content?.pages?.attori?.assenze_members && content.pages.attori.assenze_members.length > 0
       ? content.pages.attori.assenze_members
@@ -25,6 +31,7 @@ export default async function AreaRiservataPage() {
     <AreaRiservataHomeClient
       configuredMembers={configuredMembers}
       specialDates={specialDates}
+      activeSecretSanta={activeSecretSanta}
     />
   );
 }

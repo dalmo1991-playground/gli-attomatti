@@ -20,6 +20,7 @@ import { IniziativeTab } from "./tabs/IniziativeTab";
 import { TicketingTab } from "./tabs/TicketingTab";
 import { RegistrationsTab } from "./tabs/RegistrationsTab";
 import { TallyCheckinTab } from "./tabs/TallyCheckinTab";
+import { SecretSantaTab } from "./tabs/SecretSantaTab";
 import { LocationsTab } from "./tabs/LocationsTab";
 import { PressTab } from "./tabs/PressTab";
 import { BlogTab } from "./tabs/BlogTab";
@@ -45,6 +46,8 @@ const getRouteForTab = (tab: string, content: any, activeLandingSlug?: string): 
     case "tally_checkin":
     case "integrations":
       return "/";
+    case "secret_santa":
+      return "/area-riservata/secret-santa";
     case "chi_siamo":
       return "/Chi_Siamo";
     case "attori":
@@ -187,6 +190,7 @@ function AdminContent() {
                   {activeTab === "gallery" && <GalleryTab onNavigateTab={(tab) => setActiveTab(tab)} />}
                   {activeTab === "emails" && <EmailTab />}
                   {activeTab === "tally_checkin" && <TallyCheckinTab />}
+                  {activeTab === "secret_santa" && <SecretSantaTab />}
                   {activeTab === "integrations" && <IntegrationsTab />}
                   {activeTab === "chi_siamo" && <ChiSiamoTab />}
                   {activeTab === "attori" && <AttoriTab />}

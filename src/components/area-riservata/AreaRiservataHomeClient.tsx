@@ -14,20 +14,24 @@ import {
   Calendar,
   ChevronRight,
   Shield,
-  ClipboardCheck
+  ClipboardCheck,
+  Gift
 } from "lucide-react";
 import { SpecialDate, DEFAULT_MEMBERS } from "@/types/absence";
+import { ActiveSecretSantaSummary } from "@/types/secretSanta";
 import { logoutAreaRiservata } from "@/app/actions/areaRiservataAuth";
 import AddToCalendarButton from "@/components/assenze/AddToCalendarButton";
 
 interface AreaRiservataHomeClientProps {
   configuredMembers: string[];
   specialDates: SpecialDate[];
+  activeSecretSanta?: ActiveSecretSantaSummary | null;
 }
 
 export default function AreaRiservataHomeClient({
   configuredMembers = [],
-  specialDates = []
+  specialDates = [],
+  activeSecretSanta = null
 }: AreaRiservataHomeClientProps) {
   const members = useMemo(() => {
     return (configuredMembers && configuredMembers.length > 0 ? configuredMembers : DEFAULT_MEMBERS)
@@ -351,6 +355,37 @@ export default function AreaRiservataHomeClient({
               <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>
+
+          {/* Miniapp 4: Secret Santa (visibile solo quando c'è un'edizione attiva) */}
+          {activeSecretSanta && (
+            <Link
+              href="/area-riservata/secret-santa"
+              className="group relative bg-gradient-to-br from-primary/10 via-muted/40 to-secondary/10 hover:from-primary/15 hover:to-secondary/15 border border-primary/30 hover:border-primary/60 rounded-3xl p-6 transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 flex flex-col justify-between md:col-span-2"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/15 text-primary border border-primary/25 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Gift className="w-6 h-6" />
+                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full">
+                    Estrazione Attiva • {activeSecretSanta.claimedCount}/{activeSecretSanta.totalParticipants} aperti
+                  </span>
+                </div>
+                <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  {activeSecretSanta.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Scopri a chi dovrai fare il regalo quest&apos;anno (o recupera il tuo abbinamento via email se l&apos;hai dimenticato).
+                  {activeSecretSanta.budget ? ` Budget indicativo: ${activeSecretSanta.budget}.` : ""}
+                </p>
+              </div>
+
+              <div className="pt-6 mt-2 border-t border-primary/20 flex items-center justify-between text-xs font-bold text-primary">
+                <span>Scopri il tuo abbinamento</span>
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+          )}
         </div>
       </div>
     </div>
