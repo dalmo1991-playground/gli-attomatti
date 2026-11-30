@@ -3,6 +3,8 @@
  * Generates Google Calendar, Outlook, Office 365, Yahoo, and universal RFC 5545 .ics files.
  */
 
+import type { SpecialDate } from "@/types/absence";
+
 const ITALIAN_MONTHS: Record<string, number> = {
   gennaio: 0,
   febbraio: 1,
@@ -310,28 +312,57 @@ export function generateYahooCalendarUrl(event: CalendarEventDetails): string {
   return `https://calendar.yahoo.com/?${params.toString()}`;
 }
 
-/**
- * Generates standard RFC 5545 iCalendar (.ics) content string.
- * Compatible with Apple Calendar (iOS/macOS), Microsoft Outlook, and Android.
- */
-export function generateIcsCalendarContent(event: CalendarEventDetails): string {
+function escapeIcsText(str: string = ""): string {
+  return str
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\r?\n/g, "\\n");
+}
+
+function cleanIcsParam(str: string = ""): string {
+  return str.replace(/[\r\n":;]/g, "").trim();
+}
+
+function buildIcsVEventLines(event: CalendarEventDetails, index = 0): string[] {
   const start = formatToUtcCalendarString(event.startDate);
   const end = formatToUtcCalendarString(
     event.endDate || new Date(event.startDate.getTime() + 2 * 60 * 60 * 1000)
   );
   const now = formatToUtcCalendarString(new Date());
-  const uid = `event-${event.startDate.getTime()}-${Math.random().toString(36).substring(2, 9)}@gliattomatti.ch`;
+  const uid = `event-${event.startDate.getTime()}-${index}-${Math.random().toString(36).substring(2, 9)}@gliattomatti.ch`;
 
-  const escapeIcs = (str: string = "") =>
-    str
-      .replace(/\\/g, "\\\\")
-      .replace(/;/g, "\\;")
-      .replace(/,/g, "\\,")
-      .replace(/\r?\n/g, "\\n");
+  const safeOrgName = cleanIcsParam(event.organizerName || "Compagnia Teatrale Gli Attomatti");
+  const safeOrgEmail = cleanIcsParam(event.organizerEmail || "no-reply@mail.gliattomatti.ch");
 
-  const cleanParam = (str: string = "") => str.replace(/[\r\n":;]/g, "").trim();
-  const safeOrgName = cleanParam(event.organizerName || "Compagnia Teatrale Gli Attomatti");
-  const safeOrgEmail = cleanParam(event.organizerEmail || "no-reply@mail.gliattomatti.ch");
+  return [
+    "BEGIN:VEVENT",
+    `UID:${uid}`,
+    `DTSTAMP:${now}`,
+    `DTSTART:${start}`,
+    `DTEND:${end}`,
+    `SUMMARY:${escapeIcsText(event.title || "Evento Teatrale Gli Attomatti")}`,
+    `DESCRIPTION:${escapeIcsText(event.description || "")}`,
+    `LOCATION:${escapeIcsText(event.location || "Zurigo, Svizzera")}`,
+    `ORGANIZER;CN="${safeOrgName}":mailto:${safeOrgEmail}`,
+    "STATUS:CONFIRMED",
+    "TRANSP:OPAQUE",
+    "SEQUENCE:0",
+    "BEGIN:VALARM",
+    "TRIGGER:-PT2H",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:Promemoria: ${escapeIcsText(event.title || "Evento Gli Attomatti")}`,
+    "END:VALARM",
+    "END:VEVENT"
+  ];
+}
+
+/**
+ * Generates standard RFC 5545 iCalendar (.ics) content string for one or multiple events.
+ * Compatible with Apple Calendar (iOS/macOS), Microsoft Outlook, Android, and Google Calendar import.
+ */
+export function generateMultiIcsCalendarContent(events: CalendarEventDetails[]): string {
+  const eventBlocks = events.flatMap((event, index) => buildIcsVEventLines(event, index));
 
   return [
     "BEGIN:VCALENDAR",
@@ -340,26 +371,77 @@ export function generateIcsCalendarContent(event: CalendarEventDetails): string 
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-TIMEZONE:${ZURICH_TIMEZONE}`,
-    "BEGIN:VEVENT",
-    `UID:${uid}`,
-    `DTSTAMP:${now}`,
-    `DTSTART:${start}`,
-    `DTEND:${end}`,
-    `SUMMARY:${escapeIcs(event.title || "Evento Teatrale Gli Attomatti")}`,
-    `DESCRIPTION:${escapeIcs(event.description || "")}`,
-    `LOCATION:${escapeIcs(event.location || "Zurigo, Svizzera")}`,
-    `ORGANIZER;CN="${safeOrgName}":mailto:${safeOrgEmail}`,
-    "STATUS:CONFIRMED",
-    "TRANSP:OPAQUE",
-    "SEQUENCE:0",
-    "BEGIN:VALARM",
-    "TRIGGER:-PT2H",
-    "ACTION:DISPLAY",
-    `DESCRIPTION:Promemoria: ${escapeIcs(event.title || "Evento Gli Attomatti")}`,
-    "END:VALARM",
-    "END:VEVENT",
+    ...eventBlocks,
     "END:VCALENDAR"
   ].join("\r\n");
+}
+
+/**
+ * Generates standard RFC 5545 iCalendar (.ics) content string.
+ * Compatible with Apple Calendar (iOS/macOS), Microsoft Outlook, and Android.
+ */
+export function generateIcsCalendarContent(event: CalendarEventDetails): string {
+  return generateMultiIcsCalendarContent([event]);
+}
+
+/**
+ * Converts a SpecialDate record into normalized CalendarEventDetails in Europe/Zurich timezone.
+ */
+export function specialDateToCalendarEvent(event: SpecialDate): CalendarEventDetails {
+  const [y, m, d] = (event.date || "").split("-").map(Number);
+  const year = y || new Date().getFullYear();
+  const month = (m || 1) - 1;
+  const day = d || 1;
+
+  const isAllDay = event.isAllDay ?? (!event.startTime && !event.endTime);
+
+  let startDate: Date;
+  let endDate: Date;
+
+  if (!isAllDay && event.startTime) {
+    const [sh, sm] = event.startTime.split(":").map(Number);
+    startDate = createZurichDate(year, month, day, sh || 0, sm || 0, 0);
+
+    if (event.endTime) {
+      const [eh, em] = event.endTime.split(":").map(Number);
+      endDate = createZurichDate(year, month, day, eh || 0, em || 0, 0);
+    } else {
+      endDate = new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
+    }
+  } else {
+    startDate = createZurichDate(year, month, day, 9, 0, 0);
+    endDate = createZurichDate(year, month, day, 18, 0, 0);
+  }
+
+  const typeLabel =
+    event.type === "show"
+      ? "Spettacolo"
+      : event.type === "rehearsal"
+      ? "Prova"
+      : "Evento";
+
+  const descLines: string[] = [];
+  descLines.push(`Tipo: ${typeLabel}`);
+  if (isAllDay) {
+    descLines.push("Orario: Giorno intero");
+  } else if (event.startTime) {
+    descLines.push(`Orario: dalle ${event.startTime}${event.endTime ? ` alle ${event.endTime}` : ""}`);
+  }
+  if (event.location) {
+    descLines.push(`Luogo: ${event.location}`);
+  }
+  if (event.note) {
+    descLines.push(`Note: ${event.note}`);
+  }
+  descLines.push("Compagnia Teatrale Gli Attomatti");
+
+  return {
+    title: event.title,
+    description: descLines.join("\n"),
+    location: event.location || "Zurigo, Svizzera",
+    startDate,
+    endDate
+  };
 }
 
 /**

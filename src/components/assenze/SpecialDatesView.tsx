@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { SpecialDate, AbsenceRecord } from "@/types/absence";
 import { Calendar, Clock, AlertCircle, CheckCircle2, Theater, Sparkles, MapPin } from "lucide-react";
 import AddToCalendarButton from "./AddToCalendarButton";
+import BulkAddToCalendarModal from "./BulkAddToCalendarModal";
 
 interface SpecialDatesViewProps {
   specialDates: SpecialDate[];
@@ -18,6 +19,8 @@ export default function SpecialDatesView({
   absences = [],
   onSelectDate
 }: SpecialDatesViewProps) {
+  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+
   const todayStr = useMemo(() => {
     const d = new Date();
     const y = d.getFullYear();
@@ -90,9 +93,20 @@ export default function SpecialDatesView({
             Panoramica delle presenze e indisponibilità per ciascuna data chiave.
           </p>
         </div>
-        <span className="text-xs text-muted-foreground self-start sm:self-auto">
-          {upcoming.length} date future
-        </span>
+        <div className="flex items-center gap-3 self-start sm:self-auto">
+          <span className="text-xs text-muted-foreground">
+            {upcoming.length} date future
+          </span>
+          <button
+            type="button"
+            onClick={() => setIsBulkModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-primary-foreground hover:opacity-90 text-xs font-bold transition-all shadow-sm active:scale-95"
+            title="Scegli più appuntamenti ed esportali nel tuo calendario"
+          >
+            <Calendar className="w-3.5 h-3.5 shrink-0" />
+            <span>Aggiungi tutti</span>
+          </button>
+        </div>
       </div>
 
       {/* Upcoming events */}
@@ -102,27 +116,25 @@ export default function SpecialDatesView({
             Nessun evento futuro in programma. Tutte le date speciali salvate sono passate.
           </div>
         ) : (
-          upcoming.map((spec) => (
+          upcoming.map((spec, idx) => (
             <div
-              key={spec.id}
-              className={`border rounded-2xl p-4 sm:p-5 transition-all ${
-                spec.isToday
-                  ? "bg-accent/10 border-accent/40 shadow-lg ring-1 ring-accent/30"
-                  : spec.type === "show"
+              key={`${spec.id}-${spec.date}-${idx}`}
+              className={`border rounded-2xl p-4 sm:p-5 transition-all ${spec.isToday
+                ? "bg-accent/10 border-accent/40 shadow-lg ring-1 ring-accent/30"
+                : spec.type === "show"
                   ? "bg-background/80 border-primary/40 shadow-md"
                   : "bg-background/60 border-muted/80 shadow-sm"
-              }`}
+                }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-muted/60 pb-3 mb-3">
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-12 h-12 rounded-2xl flex flex-col items-center justify-center font-black text-xs shrink-0 shadow-inner ${
-                      spec.type === "show"
-                        ? "bg-primary text-primary-foreground"
-                        : spec.type === "rehearsal"
+                    className={`w-12 h-12 rounded-2xl flex flex-col items-center justify-center font-black text-xs shrink-0 shadow-inner ${spec.type === "show"
+                      ? "bg-primary text-primary-foreground"
+                      : spec.type === "rehearsal"
                         ? "bg-secondary text-secondary-foreground"
                         : "bg-accent text-accent-foreground"
-                    }`}
+                      }`}
                   >
                     <span>{spec.date.split("-")[2]}</span>
                     <span className="text-[10px] font-bold uppercase">
@@ -134,19 +146,18 @@ export default function SpecialDatesView({
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="font-bold text-base text-foreground">{spec.title}</h3>
                       <span
-                        className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
-                          spec.type === "show"
-                            ? "bg-primary/20 text-primary border border-primary/30"
-                            : spec.type === "rehearsal"
+                        className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${spec.type === "show"
+                          ? "bg-primary/20 text-primary border border-primary/30"
+                          : spec.type === "rehearsal"
                             ? "bg-secondary/20 text-secondary border border-secondary/30"
                             : "bg-accent/20 text-accent border border-accent/30"
-                        }`}
+                          }`}
                       >
                         {spec.type === "show"
                           ? "Spettacolo"
                           : spec.type === "rehearsal"
-                          ? "Prova"
-                          : "Evento"}
+                            ? "Prova"
+                            : "Evento"}
                       </span>
                       {spec.isToday && (
                         <span className="text-[10px] font-bold uppercase bg-accent text-accent-foreground px-2 py-0.5 rounded-full">
@@ -281,9 +292,9 @@ export default function SpecialDatesView({
             Date Speciali Passate ({past.length})
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {past.map((spec) => (
+            {past.map((spec, idx) => (
               <div
-                key={spec.id}
+                key={`${spec.id}-${spec.date}-${idx}`}
                 className="p-3 bg-muted/20 border border-muted/50 rounded-xl flex items-center justify-between text-xs"
               >
                 <div className="truncate">
@@ -297,6 +308,15 @@ export default function SpecialDatesView({
             ))}
           </div>
         </div>
+      )}
+
+      {isBulkModalOpen && (
+        <BulkAddToCalendarModal
+          isOpen={isBulkModalOpen}
+          onClose={() => setIsBulkModalOpen(false)}
+          upcomingEvents={upcoming}
+          pastEvents={past}
+        />
       )}
     </div>
   );

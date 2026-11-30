@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Calendar, ChevronDown, Download, ExternalLink, Mail, Briefcase } from "lucide-react";
 import { SpecialDate } from "@/types/absence";
 import {
-  createZurichDate,
+  specialDateToCalendarEvent,
   generateGoogleCalendarUrl,
   generateOutlookCalendarUrl,
   generateOffice365CalendarUrl
@@ -42,86 +42,18 @@ export default function AddToCalendarButton({
   }, []);
 
   const { googleUrl, outlookUrl, office365Url, icsUrl } = useMemo(() => {
-    const [y, m, d] = (event.date || "").split("-").map(Number);
-    const year = y || new Date().getFullYear();
-    const month = (m || 1) - 1;
-    const day = d || 1;
+    const details = specialDateToCalendarEvent(event);
 
-    const isAllDay = event.isAllDay ?? (!event.startTime && !event.endTime);
-
-    let startDate: Date;
-    let endDate: Date;
-
-    if (!isAllDay && event.startTime) {
-      const [sh, sm] = event.startTime.split(":").map(Number);
-      startDate = createZurichDate(year, month, day, sh || 0, sm || 0, 0);
-
-      if (event.endTime) {
-        const [eh, em] = event.endTime.split(":").map(Number);
-        endDate = createZurichDate(year, month, day, eh || 0, em || 0, 0);
-      } else {
-        endDate = new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
-      }
-    } else {
-      // All day event: default Zurich daytime slot
-      startDate = createZurichDate(year, month, day, 9, 0, 0);
-      endDate = createZurichDate(year, month, day, 18, 0, 0);
-    }
-
-    const typeLabel =
-      event.type === "show"
-        ? "Spettacolo"
-        : event.type === "rehearsal"
-        ? "Prova"
-        : "Evento";
-
-    const descLines: string[] = [];
-    descLines.push(`Tipo: ${typeLabel}`);
-    if (isAllDay) {
-      descLines.push("Orario: Giorno intero");
-    } else if (event.startTime) {
-      descLines.push(`Orario: dalle ${event.startTime}${event.endTime ? ` alle ${event.endTime}` : ""}`);
-    }
-    if (event.location) {
-      descLines.push(`Luogo: ${event.location}`);
-    }
-    if (event.note) {
-      descLines.push(`Note: ${event.note}`);
-    }
-    descLines.push("Compagnia Teatrale Gli Attomatti");
-    const description = descLines.join("\n");
-    const location = event.location || "Zurigo, Svizzera";
-
-    const google = generateGoogleCalendarUrl({
-      title: event.title,
-      description,
-      location,
-      startDate,
-      endDate
-    });
-
-    const outlook = generateOutlookCalendarUrl({
-      title: event.title,
-      description,
-      location,
-      startDate,
-      endDate
-    });
-
-    const office = generateOffice365CalendarUrl({
-      title: event.title,
-      description,
-      location,
-      startDate,
-      endDate
-    });
+    const google = generateGoogleCalendarUrl(details);
+    const outlook = generateOutlookCalendarUrl(details);
+    const office = generateOffice365CalendarUrl(details);
 
     const icsParams = new URLSearchParams({
-      title: event.title,
-      start: startDate.toISOString(),
-      end: endDate.toISOString(),
-      location,
-      description
+      title: details.title,
+      start: details.startDate.toISOString(),
+      end: (details.endDate || new Date(details.startDate.getTime() + 2 * 60 * 60 * 1000)).toISOString(),
+      location: details.location || "Zurigo, Svizzera",
+      description: details.description || ""
     });
     const ics = `/api/email/calendar.ics?${icsParams.toString()}`;
 
