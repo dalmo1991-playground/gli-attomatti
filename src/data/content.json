@@ -2712,8 +2712,18 @@
             "id": "txt-vwvrn3v",
             "type": "text",
             "enabled": true,
-            "content": "Ciao {{name}},\n\n**Giovedì 10 dicembre alle 19.30** ci prendiamo una pausa dalla corsa alle feste con Natale sul palco, una serata nata dalla collaborazione tra Libriamo, Gli Attomatti e Unitre.\n\nLetture, teatro e improvvisazione si mescoleranno in un incontro informale dove non esiste distanza tra chi guarda e chi recita: non serve alcuna esperienza, perché le porte sono aperte a tutti e anche tu potrai salire in scena da protagonista.\n\nA fine serata brinderemo insieme aspettando il Natale (se ti va, porta qualcosa da condividere!). Per riservare il tuo posto scrivi a **[libriamozurigo@gmail.com](mailto:libriamozurigo@gmail.com)**. Ti aspettiamo!\n\nGli Attomatti.",
+            "content": "Ciao {{name}},\n\n**Giovedì 10 dicembre alle 19.30** ci prendiamo una pausa dalla corsa alle feste con **Natale sul Palco**, una serata nata dalla collaborazione tra Libriamo, Gli Attomatti e Unitre.\n\nLetture, teatro e improvvisazione si mescoleranno in un incontro informale dove non esiste distanza tra chi guarda e chi recita: non serve alcuna esperienza, perché le porte sono aperte a tutti e anche tu potrai salire in scena da protagonista.\n\nA fine serata brinderemo insieme aspettando il Natale (se ti va, porta qualcosa da condividere!). Per riservare il tuo posto scrivi a **[libriamozurigo@gmail.com](mailto:libriamozurigo@gmail.com)**. \n\nTi aspettiamo!\nGli Attomatti",
             "align": "left"
+          },
+          {
+            "id": "block-1796228184651",
+            "type": "highlight",
+            "title": "",
+            "content": "Narra la leggenda, che alcuni ospiti delle scorse serate stiano ancora girovagando per Wollishofen alla ricerca della sala. Non fare come loro! Segui le indicazioni per raggiungerci comodamente [qui](https://gliattomatti.ch/Location/sala-wollishofen).",
+            "align": "left",
+            "bg_color": "#c8acb1",
+            "text_color": "#42000c",
+            "border_color": "#42000c"
           },
           {
             "id": "div-foot-lng0bec",
