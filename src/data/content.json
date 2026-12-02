@@ -2671,6 +2671,97 @@
           "utm_medium": "email",
           "utm_campaign": "un-nuovo-inizio"
         }
+      },
+      {
+        "id": "natale-26",
+        "name": "Evento Natale 2026",
+        "enabled": false,
+        "subject": "Libriamo, Gli Attomatti e UNITRE presentano: Natale sul Palco",
+        "preheader": "Letture, teatro e improvvisazione in un unico spettacolo",
+        "theme": "default",
+        "blocks": [
+          {
+            "id": "hdr-q512unx",
+            "type": "header",
+            "enabled": true,
+            "brand_name": "Libriamo - Gli Attomatti - UNITRE",
+            "tagline": "presentano",
+            "align": "center"
+          },
+          {
+            "id": "hdg-1qpvv6g",
+            "type": "heading",
+            "enabled": true,
+            "text": "Natale sul Palco",
+            "level": "h1",
+            "align": "center"
+          },
+          {
+            "id": "desc-5u2yvvx",
+            "type": "text",
+            "enabled": true,
+            "content": "**Letture, teatro e improvvisazione in un'unica serata, dove tutti possono partecipare e anche tu puoi essere protagonista!**",
+            "align": "center"
+          },
+          {
+            "id": "div-xovk1z3",
+            "type": "divider",
+            "enabled": true
+          },
+          {
+            "id": "txt-vwvrn3v",
+            "type": "text",
+            "enabled": true,
+            "content": "Ciao {{name}},\n\n**Giovedì 10 dicembre alle 19.30** ci prendiamo una pausa dalla corsa alle feste con Natale sul palco, una serata nata dalla collaborazione tra Libriamo, Gli Attomatti e Unitre.\n\nLetture, teatro e improvvisazione si mescoleranno in un incontro informale dove non esiste distanza tra chi guarda e chi recita: non serve alcuna esperienza, perché le porte sono aperte a tutti e anche tu potrai salire in scena da protagonista.\n\nA fine serata brinderemo insieme aspettando il Natale (se ti va, porta qualcosa da condividere!). Per riservare il tuo posto scrivi a **[libriamozurigo@gmail.com](mailto:libriamozurigo@gmail.com)**. Ti aspettiamo!\n\nGli Attomatti.",
+            "align": "left"
+          },
+          {
+            "id": "div-foot-lng0bec",
+            "type": "divider",
+            "enabled": true,
+            "style": "gradient"
+          },
+          {
+            "id": "block-1796227637428",
+            "type": "image",
+            "image_url": "https://gliattomatti.ch/images/1796227028534-khif-Natale26_evento.webp",
+            "alt": "Locandina Evento",
+            "align": "full",
+            "full_width": true
+          },
+          {
+            "id": "soc-wj7853b",
+            "type": "social_links",
+            "enabled": true,
+            "show_instagram": true,
+            "instagram_url": "https://www.instagram.com/gliattomatti/",
+            "show_website": true,
+            "website_url": "https://gliattomatti.ch"
+          },
+          {
+            "id": "ftr-7b41kg7",
+            "type": "footer",
+            "enabled": true,
+            "custom_text": "Ricevi questa email perché ti sei registrato agli eventi o alle novità de Gli Attomatti. Per non ricevere più queste comunicazioni, invia semplicemente una mail a compagniateatralegliattomatti@gmail.com.",
+            "legal_text": "Compagnia Teatrale Amatoriale Gli Attomatti",
+            "privacy_note": "Ricevi questa email in seguito alla tua registrazione alla nostra newsletter. Per disiscriverti, rispondi a questa email o scrivici a compagniateatralegliattomatti@gmail.com"
+          }
+        ],
+        "field_mapping": {
+          "recipient_email_path": "{{email}}",
+          "recipient_name_path": "{{name}}"
+        },
+        "sender_profile": {
+          "reply_to": "compagniateatralegliattomatti@gmail.com",
+          "from_name": "Gli Attomatti",
+          "from_email": "newsletter@mail.gliattomatti.ch"
+        },
+        "utm": {
+          "enabled": true,
+          "utm_source": "newsletter",
+          "utm_medium": "email",
+          "utm_campaign": "un-nuovo-inizio"
+        }
       }
     ]
   },
