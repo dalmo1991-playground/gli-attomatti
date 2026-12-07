@@ -60,6 +60,10 @@
       "href": "/Iniziative",
       "sublinks": [
         {
+          "label": "Natale sul Palco",
+          "href": "          \"directions_badge_label\": null,"
+        },
+        {
           "label": "Cineforum",
           "href": "/Iniziative/cineforum"
         },
@@ -91,6 +95,22 @@
         "secondary_cta_href": ""
       },
       "upcoming_shows": [
+        {
+          "active": true,
+          "title": "Natale sul palco",
+          "presenter": "Gli Attomatti, libriamo e unitre presentano",
+          "tagline": "Letture, teatro e improvvisazione: una serata speciale aspettando il Natale",
+          "date": "Giovedì 10 dicembre",
+          "location": "Balberstrasse 47, Zurigo (Wollishofen)",
+          "location_href": "/Location/sala-wollishofen",
+          "directions_badge_label": null,
+          "cta": "Info & Registrazione",
+          "cta_href": "/Iniziative/natale-sul-palco-2026",
+          "secondary_cta": "Ingresso libero",
+          "secondary_cta_href": "",
+          "image": "/images/1796666590497-0-n0zk-SfondoNatale.webp",
+          "image_align": "right"
+        },
         {
           "active": true,
           "title": "Cineforum",
@@ -500,6 +520,36 @@
         "not_found_cta": "Torna all'elenco iniziative"
       },
       "archive_sections": [
+        {
+          "title": "Natale sul palco",
+          "slug": "natale-sul-palco-2026",
+          "year": "2026",
+          "short_description": "Letture, teatro e improvvisazione: una serata speciale aspettando il Natale",
+          "text": "<p>Ci sono serate in cui il confine tra chi guarda e chi sta in scena si fa sottile. Anzi, sparisce del tutto.</p>\n<p><b>Giovedì 10 dicembre, a partire dalle 19.30</b>, apriamo le porte a un incontro nato dall’unione di tre realtà che amano le storie, le parole e lo stare insieme: Gli Attomatti, Libriamo e Unitre. Non sarà il classico spettacolo da osservare comodamente seduti in platea, ma un’esperienza condivisa in cui letture, teatro e improvvisazione si intrecciano in un unico grande gioco collettivo.</p>\n<p>Chi lo desidera potrà infatti mettersi in gioco in prima persona, salire idealmente sul palco e diventare protagonista insieme a noi. Non serve alcuna preparazione né esperienza precedente: basta la curiosità di lasciarsi sorprendere, la voglia di ascoltare una bella pagina letta ad alta voce o il desiderio di lanciarsi in una situazione improvvisata sul momento, con la leggerezza e il calore che da sempre accompagnano i nostri incontri.</p>\n<p>E siccome dicembre porta con sé il piacere della festa e della condivisione, a fine serata ci fermeremo tutti insieme per brindare in attesa del Natale. Se ti fa piacere, porta con te qualcosa di buono da condividere con il gruppo: sarà il modo più semplice e genuino per scambiarci gli auguri, chiacchierare e sentirci un po’ più a casa.</p>\n<p>Per partecipare è necessario riservare il proprio posto scrivendo una mail a <a href=\"mailto:libriamozurigo@gmail.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-primary underline font-bold\">libriamozurigo@gmail.com</a>.</p>\n<p>Ti aspettiamo per scrivere insieme questa serata!</p>",
+          "hero_image": "/images/1796666590497-0-n0zk-SfondoNatale.webp",
+          "dates": [
+            {
+              "date": "Giovedì 10 dicembre, ore 19:30",
+              "location": "ABZ-Gemeinschaftsraum",
+              "location_href": "/Location/sala-wollishofen",
+              "ticket_label": "Iscrizioni per email",
+              "ticket_href": ""
+            }
+          ],
+          "details": [
+            {
+              "label": "Info & Iscrizioni",
+              "value": "libriamozurigo@gmail.com"
+            }
+          ],
+          "images": [
+            {
+              "url": "/images/1796227028534-khif-Natale26_evento.webp",
+              "alt": "khif Natale26 evento",
+              "no_crop": true
+            }
+          ]
+        },
         {
           "title": "Cineforum",
           "slug": "cineforum",
