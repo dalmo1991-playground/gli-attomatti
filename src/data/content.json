@@ -2804,7 +2804,9 @@
             "enabled": true,
             "custom_text": "Ricevi questa email perché ti sei registrato agli eventi o alle novità de Gli Attomatti. Per non ricevere più queste comunicazioni, invia semplicemente una mail a compagniateatralegliattomatti@gmail.com.",
             "legal_text": "Compagnia Teatrale Amatoriale Gli Attomatti",
-            "privacy_note": "Ricevi questa email in seguito alla tua registrazione alla nostra newsletter. Per disiscriverti, rispondi a questa email o scrivici a compagniateatralegliattomatti@gmail.com"
+            "privacy_note": "Ricevi questa email in seguito alla tua registrazione alla nostra newsletter. Per disiscriverti, rispondi a questa email o scrivici a compagniateatralegliattomatti@gmail.com",
+            "starred": true,
+            "custom_name": "Piè di Pagina & nLPD - Newsletter"
           }
         ],
         "field_mapping": {
@@ -2821,6 +2823,65 @@
           "utm_source": "newsletter",
           "utm_medium": "email",
           "utm_campaign": "un-nuovo-inizio"
+        }
+      },
+      {
+        "id": "newsletter-natale",
+        "name": "Newsletter - Natale",
+        "enabled": false,
+        "subject": "Buon Natale dagli Attomatti",
+        "preheader": "Dettagli importanti sulla tua partecipazione",
+        "theme": "default",
+        "blocks": [
+          {
+            "id": "block-1796668046295",
+            "type": "image",
+            "image_url": "https://gliattomatti.ch/images/1796667866824-jesn-AuguriNatale.webp",
+            "alt": "Locandina Evento",
+            "align": "full",
+            "full_width": true,
+            "caption": "",
+            "link_url": "https://gliattomatti.ch"
+          },
+          {
+            "id": "block-1796668203308",
+            "type": "divider",
+            "style": "gradient",
+            "spacing": "md"
+          },
+          {
+            "id": "block-1796668000819",
+            "type": "footer",
+            "enabled": true,
+            "custom_text": "Ricevi questa email perché ti sei registrato agli eventi o alle novità de Gli Attomatti. Per non ricevere più queste comunicazioni, invia semplicemente una mail a compagniateatralegliattomatti@gmail.com.",
+            "legal_text": "Compagnia Teatrale Amatoriale Gli Attomatti",
+            "privacy_note": "Ricevi questa email in seguito alla tua registrazione alla nostra newsletter. Per disiscriverti, rispondi a questa email o scrivici a compagniateatralegliattomatti@gmail.com",
+            "starred": false,
+            "custom_name": "Piè di Pagina & nLPD - Newsletter"
+          }
+        ],
+        "customColors": {
+          "background": "#43100f",
+          "muted": "#9f2a26",
+          "primary": "#c28b3b",
+          "primaryForeground": "#ffffff",
+          "accent": "#c28b3b",
+          "foreground": "#e7dcc3"
+        },
+        "field_mapping": {
+          "recipient_email_path": "{{email}}",
+          "recipient_name_path": "{{name}}"
+        },
+        "sender_profile": {
+          "reply_to": "compagniateatralegliattomatti@gmail.com",
+          "from_email": "newsletter@mail.gliattomatti.ch",
+          "from_name": "Gli Attomatti"
+        },
+        "utm": {
+          "enabled": true,
+          "utm_source": "newsletter",
+          "utm_medium": "email",
+          "utm_campaign": "newsletter-natale"
         }
       }
     ]
