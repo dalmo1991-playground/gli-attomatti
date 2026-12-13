@@ -652,6 +652,8 @@
           "short_description": "Letture, teatro e improvvisazione: una serata speciale aspettando il Natale",
           "text": "<p>Ci sono serate in cui il confine tra chi guarda e chi sta in scena si fa sottile. Anzi, sparisce del tutto.</p>\n<p><b>Giovedì 10 dicembre, a partire dalle 19.30</b>, apriamo le porte a un incontro nato dall’unione di tre realtà che amano le storie, le parole e lo stare insieme: Gli Attomatti, Libriamo e Unitre. Non sarà il classico spettacolo da osservare comodamente seduti in platea, ma un’esperienza condivisa in cui letture, teatro e improvvisazione si intrecciano in un unico grande gioco collettivo.</p>\n<p>Chi lo desidera potrà infatti mettersi in gioco in prima persona, salire idealmente sul palco e diventare protagonista insieme a noi. Non serve alcuna preparazione né esperienza precedente: basta la curiosità di lasciarsi sorprendere, la voglia di ascoltare una bella pagina letta ad alta voce o il desiderio di lanciarsi in una situazione improvvisata sul momento, con la leggerezza e il calore che da sempre accompagnano i nostri incontri.</p>\n<p>E siccome dicembre porta con sé il piacere della festa e della condivisione, a fine serata ci fermeremo tutti insieme per brindare in attesa del Natale. Se ti fa piacere, porta con te qualcosa di buono da condividere con il gruppo: sarà il modo più semplice e genuino per scambiarci gli auguri, chiacchierare e sentirci un po’ più a casa.</p>",
           "hero_image": "/images/1796666590497-0-n0zk-SfondoNatale.webp",
+          "detail_floating_cta_label": null,
+          "detail_cta_tickets_label": null,
           "dates": [
             {
               "date": "Giovedì 10 dicembre, ore 19:30",
@@ -667,6 +669,14 @@
               "url": "/images/1796227028534-khif-Natale26_evento.webp",
               "alt": "khif Natale26 evento",
               "no_crop": true
+            },
+            {
+              "url": "/images/1797163732037-svwo-natale-sul-palco-2.webp",
+              "alt": "svwo natale sul palco 2"
+            },
+            {
+              "url": "/images/1797163730193-rrcl-natale-sul-palco-1.webp",
+              "alt": "rrcl natale sul palco 1"
             }
           ],
           "hero_image_align": "right"
