@@ -1693,7 +1693,9 @@
               "visible": true
             }
           ],
-          "visible": true
+          "visible": true,
+          "hero_image": "/images/1797609473687-j6q2-UnaCenerentolaBackground.webp",
+          "hero_image_align": "right"
         },
         {
           "slug": "ditegli-sempre-di-si",
