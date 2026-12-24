@@ -2831,8 +2831,8 @@
         "id": "newsletter-natale",
         "name": "Newsletter - Natale",
         "enabled": false,
-        "subject": "Buon Natale dagli Attomatti",
-        "preheader": "Dettagli importanti sulla tua partecipazione",
+        "subject": "Buon Natale da Gli Attomatti",
+        "preheader": "",
         "theme": "default",
         "blocks": [
           {
@@ -2844,6 +2844,12 @@
             "full_width": true,
             "caption": "",
             "link_url": "https://gliattomatti.ch"
+          },
+          {
+            "id": "block-1798140283260",
+            "type": "text",
+            "content": "Spegniamo le luci della sala per goderci la pausa e ricaricare le energie insieme a chi amiamo.\n\nBuon Natale da Gli Attomatti: ci ritroviamo l'anno prossimo!",
+            "align": "left"
           },
           {
             "id": "block-1796668203308",
@@ -2862,14 +2868,6 @@
             "custom_name": "Piè di Pagina & nLPD - Newsletter"
           }
         ],
-        "customColors": {
-          "background": "#43100f",
-          "muted": "#9f2a26",
-          "primary": "#c28b3b",
-          "primaryForeground": "#ffffff",
-          "accent": "#c28b3b",
-          "foreground": "#e7dcc3"
-        },
         "field_mapping": {
           "recipient_email_path": "{{email}}",
           "recipient_name_path": "{{name}}"
