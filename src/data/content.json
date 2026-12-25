@@ -108,7 +108,7 @@
           "image_align": "right"
         },
         {
-          "active": true,
+          "active": false,
           "title": "Cineforum",
           "presenter": "Gli Attomatti e UNITRE presentano",
           "tagline": "Nel passo lento della meraviglia",
@@ -137,6 +137,20 @@
           "secondary_cta": "Scopri lo spettacolo",
           "secondary_cta_href": "/Spettacoli/non-sottovalutare-i-40",
           "image": "/images/1790869266263-non-sottovalutare-40.webp"
+        },
+        {
+          "active": true,
+          "title": "Buon Natale",
+          "presenter": "Gli Attomatti augurano",
+          "tagline": "",
+          "date": "",
+          "location": "",
+          "location_href": "",
+          "cta": "",
+          "cta_href": "",
+          "secondary_cta": "",
+          "secondary_cta_href": "",
+          "image": "/images/1796667866824-jesn-AuguriNatale.webp"
         }
       ],
       "introduction": {
